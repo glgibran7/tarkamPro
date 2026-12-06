@@ -1,0 +1,33 @@
+:root {
+  color-scheme: dark;
+  --tp-background: #0b1220;
+  --tp-surface: #151f30;
+  --tp-surface-raised: #1b293d;
+  --tp-primary: #16a34a;
+  --tp-accent: #22c55e;
+  --tp-text: #f8fafc;
+  --tp-muted: #94a3b8;
+  --tp-border: #263449;
+  --tp-danger: #ef4444;
+  --tp-warning: #f59e0b;
+  --tp-info: #3b82f6;
+  --tp-focus: #86efac;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --radius-xl: 18px;
+}
+
+@theme inline {
+  --color-background: var(--tp-background);
+  --color-surface: var(--tp-surface);
+  --color-surface-raised: var(--tp-surface-raised);
+  --color-primary: var(--tp-primary);
+  --color-accent: var(--tp-accent);
+  --color-foreground: var(--tp-text);
+  --color-muted: var(--tp-muted);
+  --color-border: var(--tp-border);
+  --color-danger: var(--tp-danger);
+  --color-warning: var(--tp-warning);
+  --color-info: var(--tp-info);
+}
