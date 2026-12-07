@@ -315,7 +315,8 @@ create or replace function public.create_roster_membership(
   target_tournament_id uuid,
   target_team_id uuid,
   target_player_id uuid,
-  target_jersey_number integer default null
+  target_jersey_number integer default null,
+  target_round_id uuid default null
 )
 returns uuid
 language plpgsql
@@ -334,6 +335,15 @@ begin
       and tm.status in ('registered', 'approved', 'active')
   ) then
     raise exception 'Target team is not eligible for roster registration';
+  end if;
+  if not exists (
+    select 1 from public.roster_registration_windows w
+    where w.tournament_id = target_tournament_id
+      and w.status = 'open'
+      and now() >= w.starts_at and now() < w.ends_at
+      and (w.round_id is null or w.round_id = target_round_id)
+  ) then
+    raise exception 'No roster registration window is open for the requested round';
   end if;
   insert into public.team_roster_memberships (
     tournament_id, team_id, player_id, jersey_number, status
@@ -446,6 +456,6 @@ revoke all on function public.prevent_confirmed_squad_delete() from public, anon
 revoke all on function public.enforce_roster_limit() from public, anon, authenticated;
 revoke all on function public.validate_roster_registration_window() from public, anon, authenticated;
 revoke all on function public.guard_confirmed_match_result() from public, anon, authenticated;
-revoke all on function public.create_roster_membership(uuid, uuid, uuid, integer) from public, anon, authenticated;
+revoke all on function public.create_roster_membership(uuid, uuid, uuid, integer, uuid) from public, anon, authenticated;
 revoke all on function public.release_roster_membership(uuid, text) from public, anon, authenticated;
 

@@ -11,7 +11,8 @@
     "db:start": "supabase start",
     "db:stop": "supabase stop",
     "db:lint": "supabase db lint",
-    "db:test": "supabase test db"
+    "db:test": "supabase test db",
+    "db:test:concurrency": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File supabase/tests/roster-concurrency.ps1"
   },
   "dependencies": {
     "@hookform/resolvers": "^7.0.12",

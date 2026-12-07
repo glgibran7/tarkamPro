@@ -8,6 +8,7 @@ The Supabase CLI is pinned in the project. Start the local stack with Docker Des
 npm run db:start
 npm run db:lint
 npm run db:test
+npm run db:test:concurrency
 npm run db:stop
 ```
 

@@ -85,8 +85,8 @@ declare
 begin
   foreach target_table in array array[
     'profiles', 'organizers', 'organizer_members', 'organizer_subscriptions', 'tournaments',
-    'teams', 'players', 'tournament_rounds',
-    'roster_registration_windows', 'competition_groups',
+    'teams', 'players', 'team_roster_memberships', 'tournament_rounds',
+    'roster_registration_windows', 'roster_registration_events', 'competition_groups',
     'competition_group_teams', 'matches', 'match_events', 'match_squads',
     'match_squad_players', 'audit_logs'
   ] loop
@@ -103,7 +103,7 @@ grant execute on function public.can_access_tournament(uuid, boolean) to authent
 grant execute on function public.can_access_match(uuid, boolean) to authenticated;
 grant execute on function public.can_access_squad(uuid, boolean) to authenticated;
 grant execute on function public.can_manage_organizer(uuid) to authenticated;
-grant execute on function public.create_roster_membership(uuid, uuid, uuid, integer) to authenticated;
+grant execute on function public.create_roster_membership(uuid, uuid, uuid, integer, uuid) to authenticated;
 grant execute on function public.release_roster_membership(uuid, text) to authenticated;
 grant execute on function public.get_subscription_admin_details(uuid) to authenticated;
 revoke all on function public.is_super_admin() from public, anon;
@@ -113,7 +113,7 @@ revoke all on function public.can_access_tournament(uuid, boolean) from public, 
 revoke all on function public.can_access_match(uuid, boolean) from public, anon;
 revoke all on function public.can_access_squad(uuid, boolean) from public, anon;
 revoke all on function public.can_manage_organizer(uuid) from public, anon;
-revoke all on function public.create_roster_membership(uuid, uuid, uuid, integer) from public, anon;
+revoke all on function public.create_roster_membership(uuid, uuid, uuid, integer, uuid) from public, anon;
 revoke all on function public.release_roster_membership(uuid, text) from public, anon;
 revoke all on function public.get_subscription_admin_details(uuid) from public, anon;
 revoke all on function public.create_profile_for_new_user() from public, anon, authenticated;
