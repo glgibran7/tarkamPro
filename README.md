@@ -1,5 +1,18 @@
 # React + Vite
 
+## Supabase local database
+
+The Supabase CLI is pinned in the project. Start the local stack with Docker Desktop running:
+
+```sh
+npm run db:start
+npm run db:lint
+npm run db:test
+npm run db:stop
+```
+
+Database changes live in `supabase/migrations/`. The demo seed is configured for the local development database only. Review migration SQL and test it locally before linking the CLI to Supabase Development and applying it with `supabase db push`.
+
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
 Currently, two official plugins are available:
