@@ -244,20 +244,20 @@ Pengguna hanya dapat mengakses halaman dan data sesuai hak aksesnya.
 
 ### Phase 5 — Super Admin Module
 
-- [ ] Dashboard Super Admin.
-- [ ] Daftar organizer.
-- [ ] Tambah organizer.
-- [ ] Edit organizer.
-- [ ] Suspend organizer.
-- [ ] Aktifkan kembali organizer.
-- [ ] Pengelolaan akun organizer.
-- [ ] Pengelolaan subscription manual.
-- [ ] Monitoring turnamen.
-- [ ] Audit aktivitas administratif.
+- [x] Dashboard Super Admin.
+- [x] Daftar organizer.
+- [x] Tambah organizer (provisioning aman dari Phase 4).
+- [x] Edit informasi administratif organizer.
+- [x] Suspend organizer.
+- [x] Aktifkan kembali organizer.
+- [x] Pengelolaan akses membership akun organizer (suspend/aktifkan).
+- [x] Pengelolaan subscription manual.
+- [x] Monitoring turnamen.
+- [x] Audit aktivitas administratif.
 
 **Acceptance Criteria:**
 
-Super Admin dapat mengelola organizer dan masa sewa melalui operasi backend yang aman.
+Super Admin dapat mengelola Organizer dan masa sewa melalui RPC yang role-checked dan diaudit. Status verifikasi hosted: pending.
 
 ### Phase 6 — Organizer Module
 

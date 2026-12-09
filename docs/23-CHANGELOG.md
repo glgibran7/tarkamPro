@@ -4,7 +4,7 @@
 **Document:** Changelog  
 **Version:** 1.0  
 **Status:** Active  
-**Last Updated:** 2026-12-06
+**Last Updated:** 2026-12-09
 
 ---
 
@@ -84,6 +84,52 @@ Gunakan kategori berikut:
 ---
 
 ## 3. Riwayat Perubahan Proyek
+
+## [2026-12-09] — Phase 5 Super Admin & Subscription (In Progress)
+
+**Type:** Feature / Security
+
+### Added
+
+- Super Admin dashboard, Organizer list and detail management, manual subscription management, tournament monitoring, and audit activity screens.
+- Role-checked database RPCs for Organizer, membership, and subscription changes. Mutations record audit rows in the same database transaction.
+- Phase 5 pgTAP coverage; local migration and schema lint pass.
+
+### Notes
+
+- Hosted project migration and browser verification remain pending. Phase 6 has not started.
+
+## [2026-12-08] — Phase 4 Authentication & Authorization
+
+**Version:** 0.1.0
+**Type:** Feature / Security
+
+### Added
+
+- Supabase Auth provider, login/logout, persistent session state, profile and organizer membership loading, password reset, and role-protected routes.
+- Super Admin organizer invitation flow backed by a JWT- and database-role-verified Supabase Edge Function.
+- Frontend authorization tests and database tests for self-role escalation and tenant membership isolation.
+
+### Security
+
+- Browser uses only the existing public Supabase key; the service-role key is read only by the Edge Function runtime.
+- No Phase 3 migration or RLS policy changed.
+
+### Testing
+
+- Authorization unit tests: 3/3 passed.
+- Database tests on local PostgreSQL: 38/38 passed.
+- Edge Function loaded in the local Supabase runtime; anonymous request was rejected with HTTP 401.
+- Edge Function deployed to the linked TarkamPro project; server origin configured, hosted redirect allowlist updated with one URL, and hosted anonymous request returned HTTP 401.
+- First Super Admin account invited through a token-gated one-time bootstrap; profile role and audit row verified, then temporary function and secrets removed.
+- `npm run lint`: passed.
+- `npm run build`: passed (Vite emitted a bundle-size advisory).
+
+### Notes
+
+- Hosted Super Admin access is active. The user reports one Organizer invitation and successful Organizer login; hosted Auth/database checks show the account, one tenant, active membership/subscription, and one invitation audit row.
+- Separate Chrome profiles show Super Admin and Organizer dashboards. Organizer access to the Super Admin route is denied; the hosted Edge Function returned HTTP 403 to an authenticated Organizer request with an empty body.
+- With the second Organizer account and tenant present, read-only hosted RLS-context queries returned only `palele` for Palele and only `Gibran Cup` for gl. Cross-tenant row isolation passed for `public.organizers`. Phase 4 is Completed; Phase 5 implementation began on 2026-12-09.
 
 ## [2026-12-06] — Initial Project Documentation
 
@@ -342,12 +388,12 @@ Bagian ini diperbarui selama pengembangan berlangsung.
 
 | Phase | Modul                          | Status              |
 | ----- | ------------------------------ | ------------------- |
-| 0     | Project Preparation            | Documentation Ready |
-| 1     | Frontend Foundation            | Not Started         |
-| 2     | Supabase Foundation            | Not Started         |
-| 3     | Core Database & Multi-Tenancy  | Not Started         |
-| 4     | Authentication & Authorization | Not Started         |
-| 5     | Super Admin & Subscription     | Not Started         |
+| 0     | Project Preparation            | Completed           |
+| 1     | Frontend Foundation            | Completed           |
+| 2     | Supabase Foundation            | Completed           |
+| 3     | Core Database & Multi-Tenancy  | Completed           |
+| 4     | Authentication & Authorization | Completed           |
+| 5     | Super Admin & Subscription     | In Progress         |
 | 6     | Organizer & Tournament         | Not Started         |
 | 7     | Team, Player & Roster          | Not Started         |
 | 8     | Competition Engine             | Not Started         |

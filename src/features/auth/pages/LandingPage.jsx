@@ -1,4 +1,4 @@
-import { ArrowRight, Goal } from 'lucide-react'
+import { ArrowRight, Goal, LogIn } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 function LandingPage() {
@@ -14,6 +14,7 @@ function LandingPage() {
       <p className="mt-5 max-w-xl text-base leading-8 text-muted sm:text-lg">
         Fondasi aplikasi siap dikembangkan.
       </p>
+      <Link className="mt-7 inline-flex min-h-11 items-center gap-2 rounded-md border border-border px-5 text-sm font-semibold transition-colors hover:bg-surface-raised" to="/login">Masuk<LogIn aria-hidden="true" size={16} /></Link>
       {import.meta.env.DEV && <Link className="mt-8 inline-flex min-h-11 items-center gap-2 rounded-md bg-primary px-5 text-sm font-semibold text-white transition-colors hover:bg-green-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-green-300" to="/dev/ui-preview">Lihat UI preview<ArrowRight aria-hidden="true" size={16} /></Link>}
       </div>
     </main>
