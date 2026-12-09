@@ -85,7 +85,7 @@ Gunakan kategori berikut:
 
 ## 3. Riwayat Perubahan Proyek
 
-## [2026-12-09] — Phase 5 Super Admin & Subscription (In Progress)
+## [2026-12-09] — Phase 5 Super Admin & Subscription (Implementation Complete)
 
 **Type:** Feature / Security
 
@@ -97,7 +97,8 @@ Gunakan kategori berikut:
 
 ### Notes
 
-- Hosted project migration and browser verification remain pending. Phase 6 has not started.
+- Migration `202612090007_super_admin_management.sql` is applied to the linked hosted TarkamPro project.
+- Final hosted Super Admin browser verification remains pending. Phase 6 has not started.
 
 ## [2026-12-08] — Phase 4 Authentication & Authorization
 

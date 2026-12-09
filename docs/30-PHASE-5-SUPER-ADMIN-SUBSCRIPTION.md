@@ -2,7 +2,7 @@
 
 **Project:** TarkamPro  
 **Phase:** 5  
-**Status:** In Progress — implementation prepared; database migration not yet applied  
+**Status:** Implementation complete; hosted migration applied; final Super Admin browser verification pending
 **Last Updated:** 2026-12-09
 
 ---
@@ -28,11 +28,12 @@ Phase 5 builds platform administration on the verified Phase 4 authentication an
 - `npm run test:auth`: passed, 3/3.
 - `npm run db:test`: passed, 48/48 pgTAP tests (including 10 Phase 5 assertions), after applying the migration to the local database.
 - `npm run db:lint`: passed with no schema errors.
-- The new migration has not been applied to the hosted project. Hosted feature verification is pending migration deployment and Super Admin browser testing.
+- Migration `202612090007_super_admin_management.sql` is applied to the linked hosted TarkamPro project.
+- Hosted feature verification is pending Super Admin browser testing.
 
 ## Remaining Before Completion
 
-- Review and apply the migration to the hosted development project.
+- Complete browser testing in the hosted development project.
 - Verify dashboard, Organizer changes, subscription transitions, and audit rows using the Super Admin session.
 - Confirm Organizer cannot call administrative RPCs and remains denied on Super Admin routes.
 - Complete checklist and changelog after hosted verification.
